@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANCRFT: Digital Branding & Web Solutions</title>
+<style>
+
+  :root {
+    --brand: #6fa8d0;
+    --brand-dark: #5a90bb;
+    --text-primary: #202124;
+    --text-secondary: #5f6368;
+    --border: #e8eaed;
+    --bg-soft: #f8f9fa;
+    --container: 1128px;
+    --gap: 24px;
+    --section-gap: 80px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+    color: var(--text-primary);
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .container {
+    max-width: var(--container);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--gap);
+    padding-right: var(--gap);
+    width: 100%;
+  }
+
+  .nav-logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: baseline;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .logo-san  { color: var(--brand); font-weight: 700; }
+  .logo-crft { color: #50586c; font-weight: 700; }
+
+  nav {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    height: 64px;
+    display: flex;
+    align-items: center;
+  }
+  nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a {
+    color: #3c4043;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color .2s, color .2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover      { border-bottom-color: var(--brand); color: var(--brand); }
+  .nav-links a.active     { border-bottom-color: var(--brand); color: var(--brand); }
+
+  .page-section        { display: none; }
+  .page-section.active { display: block; }
+
+  /* HERO */
+  .hero { background: #F7F5F0; padding: 88px 0 96px; }
+  .hero .container { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero h1 {
+    font-size: clamp(32px, 4.5vw, 52px);
+    font-weight: 300; color: #000;
+    line-height: 1.22; letter-spacing: -0.5px;
+    max-width: 780px; margin: 0 auto;
+  }
+  .hero h1 .hero-accent { color: var(--brand); font-weight: 500; }
+
+  /* QUICK LINKS */
+  .quick-links-wrap { padding: 56px 0 72px; border-bottom: 1px solid var(--border); }
+  .quick-links {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  }
+  .quick-link-item {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 28px 16px; text-align: center;
+    border-right: 1px solid var(--border); transition: background .2s; cursor: pointer;
+  }
+  .quick-link-item:last-child { border-right: none; }
+  .quick-link-item:hover { background: var(--bg-soft); }
+  .quick-link-item img { width: 100%; height: 130px; object-fit: cover; border-radius: 8px; margin-bottom: 14px; }
+  .quick-link-item span { font-size: 14px; font-weight: 500; color: var(--brand); }
+
+  /* SECTION HEADER */
+  .section-wrap       { padding: var(--section-gap) 0; }
+  .section-wrap.tight { padding-top: 0; }
+  .section-header { margin-bottom: 32px; }
+  .section-header h2 { font-size: 28px; font-weight: 400; color: var(--text-primary); margin-bottom: 8px; }
+  .section-header p  { font-size: 16px; color: var(--text-secondary); max-width: 560px; }
+
+  /* OUR SERVICES GRID */
+  .our-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  .our-service-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: box-shadow .2s; cursor: pointer; }
+  .our-service-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,.09); }
+  .our-service-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+  .our-service-card-body { padding: 20px 22px 24px; }
+  .our-service-card-body h3 { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
+  .our-service-card-body p  { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+
+  /* CEO QUOTE */
+  .ceo-section { background: var(--bg-soft); border-radius: 16px; padding: 56px 48px; display: flex; gap: 56px; align-items: center; }
+  .ceo-image { flex-shrink: 0; width: 320px; }
+  .ceo-image img { width: 100%; height: 260px; object-fit: cover; border-radius: 12px; }
+  .ceo-quote blockquote { font-size: 22px; font-weight: 400; color: var(--text-primary); line-height: 1.5; margin-bottom: 18px; font-style: normal; }
+  .ceo-quote blockquote::before { content: '\201C'; }
+  .ceo-quote blockquote::after  { content: '\201D'; }
+  .ceo-name  { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; }
+  .ceo-link  { display: inline-block; color: var(--brand); font-size: 14px; font-weight: 500; border: 1px solid var(--brand); padding: 8px 20px; border-radius: 4px; transition: background .2s; cursor: pointer; background: none; }
+  .ceo-link:hover { background: rgba(111,168,208,.1); }
+  .slogan-accent { color: var(--brand); }
+
+  /* WHY */
+  .why-section-wrapper { background: linear-gradient(135deg, #eef5fb 0%, #f0f4f8 100%); padding: var(--section-gap) 0; }
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+  .why-card { display: flex; gap: 16px; padding: 22px; background: #fff; border: 1px solid #d8e8f3; border-radius: 12px; transition: box-shadow .2s; cursor: pointer; }
+  .why-card:hover { box-shadow: 0 2px 14px rgba(111,168,208,.18); }
+  .why-card img.why-thumb { width: 110px; height: 84px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+  .why-card-text h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .why-card-text p  { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* GROW */
+  .grow-section { display: flex; gap: 64px; align-items: center; }
+  .grow-image { flex-shrink: 0; width: 44%; border-radius: 12px; overflow: hidden; }
+  .grow-image img { width: 100%; height: 260px; object-fit: cover; display: block; }
+  .grow-text h2 { font-size: 26px; font-weight: 400; margin-bottom: 12px; }
+  .grow-text p  { color: var(--text-secondary); margin-bottom: 20px; }
+
+  /* OUTREACH */
+  .outreach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  .outreach-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: box-shadow .2s; cursor: pointer; }
+  .outreach-card:hover { box-shadow: 0 2px 14px rgba(0,0,0,.1); }
+  .outreach-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+  .outreach-card-body { padding: 20px; }
+  .outreach-card-body h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+  .outreach-card-body p  { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* SPLIT BANNER */
+  .split-banner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .banner-box { padding: 40px 36px; border: 1px solid var(--border); border-radius: 12px; }
+  .banner-box h2 { font-size: 22px; font-weight: 400; margin-bottom: 12px; }
+  .banner-box p  { color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; }
+
+  /* BUTTONS */
+  .btn-primary { display: inline-block; background: var(--brand); color: #fff; padding: 10px 24px; border-radius: 4px; font-size: 14px; font-weight: 500; border: none; cursor: pointer; transition: background .2s; }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-outline { display: inline-block; border: 1px solid var(--brand); color: var(--brand); padding: 10px 24px; border-radius: 4px; font-size: 14px; font-weight: 500; cursor: pointer; background: transparent; transition: background .2s; }
+  .btn-outline:hover { background: rgba(111,168,208,.1); }
+
+  /* CONTACT */
+  .contact-page { max-width: 720px; margin: 64px auto; padding: 0 24px; }
+  .contact-page h1 { font-size: 36px; font-weight: 400; margin-bottom: 12px; }
+  .contact-page p.sub { color: var(--text-secondary); margin-bottom: 40px; }
+  .contact-info-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+  .contact-info-card { border: 1px solid var(--border); border-radius: 12px; padding: 22px 16px; text-align: center; }
+  .contact-info-card .icon { font-size: 26px; margin-bottom: 10px; }
+  .contact-info-card h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--text-secondary); margin-bottom: 8px; }
+  .contact-info-card a { color: var(--brand); font-size: 14px; word-break: break-all; }
+  .contact-info-card p { color: var(--text-primary); font-size: 14px; }
+  .contact-form-wrap { background: var(--bg-soft); border-radius: 16px; padding: 36px; }
+  .contact-form-wrap h2 { font-size: 22px; font-weight: 400; margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group label { font-size: 13px; font-weight: 500; color: #3c4043; }
+  .form-group input, .form-group textarea, .form-group select { padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; background: #fff; color: var(--text-primary); outline: none; transition: border-color .2s; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--brand); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit { background: var(--brand); color: #fff; padding: 12px 32px; border-radius: 4px; font-size: 14px; font-weight: 500; border: none; cursor: pointer; transition: background .2s; width: 100%; margin-top: 8px; }
+  .form-submit:hover { background: var(--brand-dark); }
+  .form-success { display: none; text-align: center; padding: 32px; color: #1e7e34; font-size: 16px; }
+  .form-success .big { font-size: 48px; margin-bottom: 12px; }
+
+  /* SERVICES PAGE */
+  .services-page { max-width: var(--container); margin: 64px auto; padding: 0 24px; }
+  .services-page h1 { font-size: 36px; font-weight: 400; margin-bottom: 12px; }
+  .services-page .sub { color: var(--text-secondary); margin-bottom: 40px; }
+  .services-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  .service-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: box-shadow .2s; cursor: pointer; }
+  .service-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+  .service-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .service-card-body { padding: 22px; }
+  .service-card-body h3 { font-size: 17px; font-weight: 500; margin-bottom: 8px; }
+  .service-card-body p  { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; }
+  .service-tag { display: inline-block; background: rgba(111,168,208,.15); color: var(--brand); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+
+  /* SERVICE DETAIL */
+  .service-detail-page { max-width: 900px; margin: 48px auto; padding: 0 24px 80px; }
+  .service-detail-back { display: inline-flex; align-items: center; gap: 6px; color: var(--brand); font-size: 14px; font-weight: 500; cursor: pointer; margin-bottom: 28px; border: none; background: none; padding: 0; }
+  .service-detail-back:hover { text-decoration: underline; }
+  .service-detail-hero { border-radius: 16px; overflow: hidden; margin-bottom: 36px; position: relative; }
+  .service-detail-hero img { width: 100%; height: 320px; object-fit: cover; display: block; }
+  .service-detail-hero-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 100%); padding: 32px 32px 28px; color: #fff; }
+  .service-detail-hero-overlay .sd-tag { display: inline-block; background: var(--brand); color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 10px; letter-spacing: .3px; }
+  .service-detail-hero-overlay h1 { font-size: clamp(24px, 3vw, 36px); font-weight: 400; line-height: 1.2; }
+  .service-detail-body { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: start; }
+  .sd-main p { font-size: 15px; color: #3c4043; line-height: 1.8; margin-bottom: 18px; }
+  .sd-main h2 { font-size: 20px; font-weight: 500; margin: 28px 0 14px; color: var(--text-primary); }
+  .sd-includes { list-style: none; padding: 0; margin-bottom: 24px; }
+  .sd-includes li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #3c4043; line-height: 1.6; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .sd-includes li:last-child { border-bottom: none; }
+  .sd-includes li::before { content: '✓'; color: var(--brand); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .sd-sidebar { position: sticky; top: 84px; }
+  .sd-cta-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; }
+  .sd-cta-box h3 { font-size: 17px; font-weight: 500; margin-bottom: 10px; }
+  .sd-cta-box p  { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6; }
+  .sd-cta-box .btn-primary { width: 100%; text-align: center; display: block; padding: 12px; }
+  .sd-other-services { margin-top: 22px; }
+  .sd-other-services h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--text-secondary); margin-bottom: 10px; font-weight: 600; }
+  .sd-other-link { display: block; padding: 9px 0; font-size: 13px; color: var(--brand); border-bottom: 1px solid var(--border); cursor: pointer; transition: color .2s; }
+  .sd-other-link:last-child { border-bottom: none; }
+  .sd-other-link:hover { color: var(--brand-dark); text-decoration: underline; }
+
+  /* PORTFOLIO */
+  .portfolio-page { max-width: var(--container); margin: 64px auto; padding: 0 24px; }
+  .portfolio-page h1 { font-size: 36px; font-weight: 400; margin-bottom: 12px; }
+  .portfolio-page .sub { color: var(--text-secondary); margin-bottom: 40px; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  .portfolio-item { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); transition: box-shadow .2s; }
+  .portfolio-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+  .portfolio-item img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .portfolio-item-body { padding: 20px; }
+  .portfolio-item-body h3 { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
+  .portfolio-item-body p  { font-size: 13px; color: var(--text-secondary); }
+
+  /* TEAM */
+  .team-page { max-width: var(--container); margin: 64px auto; padding: 0 24px; }
+  .team-page h1 { font-size: 36px; font-weight: 400; margin-bottom: 12px; }
+  .team-page .sub { color: var(--text-secondary); margin-bottom: 40px; font-size: 16px; }
+  .team-hero { background: linear-gradient(135deg, #6fa8d0 0%, #2d3f5e 100%); border-radius: 16px; padding: 52px 44px; color: #fff; margin-bottom: 48px; display: flex; gap: 48px; align-items: center; }
+  .team-hero-text { flex: 1; }
+  .team-hero-text h2 { font-size: 30px; font-weight: 400; margin-bottom: 16px; line-height: 1.3; }
+  .team-hero-text p  { font-size: 15px; opacity: .88; line-height: 1.7; margin-bottom: 24px; }
+  .team-hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); border-radius: 24px; padding: 7px 16px; font-size: 13px; font-weight: 500; }
+  .team-hero-img { flex-shrink: 0; width: 300px; }
+  .team-hero-img img { width: 100%; height: 230px; object-fit: cover; border-radius: 12px; }
+  .team-story { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 48px; align-items: center; }
+  .team-story-text h2 { font-size: 24px; font-weight: 400; margin-bottom: 16px; }
+  .team-story-text p  { font-size: 15px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; }
+  .team-story-img img { width: 100%; height: 270px; object-fit: cover; border-radius: 12px; display: block; }
+  .team-expertise { margin-bottom: 48px; }
+  .team-expertise h2 { font-size: 24px; font-weight: 400; margin-bottom: 22px; }
+  .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .expertise-card { border: 1px solid var(--border); border-radius: 12px; padding: 26px 22px; transition: box-shadow .2s; }
+  .expertise-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+  .expertise-icon { font-size: 30px; margin-bottom: 12px; }
+  .expertise-card h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+  .expertise-card p  { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+  .team-values { background: var(--bg-soft); border-radius: 16px; padding: 44px 40px; margin-bottom: 48px; }
+  .team-values h2 { font-size: 22px; font-weight: 400; margin-bottom: 22px; }
+  .team-values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .team-value-item { display: flex; gap: 12px; }
+  .team-value-dot { width: 8px; height: 8px; background: var(--brand); border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+  .team-value-item p { font-size: 14px; color: #3c4043; line-height: 1.6; }
+  .team-cta { text-align: center; padding: 40px 0 16px; }
+  .team-cta h2 { font-size: 24px; font-weight: 400; margin-bottom: 12px; }
+  .team-cta p  { color: var(--text-secondary); margin-bottom: 26px; font-size: 15px; }
+
+  /* POLICY */
+  .policy-page { max-width: 760px; margin: 64px auto; padding: 0 24px 80px; }
+  .policy-page h1 { font-size: 36px; font-weight: 400; margin-bottom: 8px; }
+  .policy-page .policy-date { color: var(--text-secondary); font-size: 13px; margin-bottom: 40px; }
+  .policy-page h2 { font-size: 20px; font-weight: 500; margin: 32px 0 12px; }
+  .policy-page p  { font-size: 15px; color: #3c4043; line-height: 1.8; margin-bottom: 14px; }
+  .policy-page ul { padding-left: 24px; margin-bottom: 14px; }
+  .policy-page ul li { font-size: 15px; color: #3c4043; line-height: 1.8; margin-bottom: 6px; }
+
+  /* HAMBURGER */
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; z-index: 200; }
+  .nav-hamburger span { display: block; width: 24px; height: 2px; background: #3c4043; border-radius: 2px; transition: all .3s; }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.3); z-index: 150; }
+  .mobile-nav-overlay.open { display: block; }
+  .mobile-nav-drawer { position: fixed; top: 0; right: -100%; width: 280px; height: 100%; background: #fff; z-index: 160; padding: 80px 32px 32px; transition: right .3s ease; box-shadow: -4px 0 24px rgba(0,0,0,.12); }
+  .mobile-nav-drawer.open { right: 0; }
+  .mobile-nav-drawer ul { list-style: none; display: flex; flex-direction: column; }
+  .mobile-nav-drawer ul li a { display: block; padding: 16px 0; font-size: 17px; font-weight: 500; color: var(--text-primary); border-bottom: 1px solid #f1f3f4; transition: color .2s; cursor: pointer; }
+  .mobile-nav-drawer ul li a:hover { color: var(--brand); }
+  .mobile-nav-cta { margin-top: 28px; background: var(--brand); color: #fff; padding: 13px 24px; border-radius: 6px; font-size: 15px; font-weight: 500; display: block; text-align: center; cursor: pointer; border: none; width: 100%; }
+
+  /* ═══════════════════════════════
+     FOOTER — 3 equal columns always
+  ═══════════════════════════════ */
+  footer {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    padding: 56px 0 0;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    padding-bottom: 40px;
+  }
+  .footer-col h4 {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: .9px;
+    margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a {
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: color .2s;
+    cursor: pointer;
+    word-break: break-word;
+    display: inline;
+  }
+  .footer-col a:hover { color: var(--brand); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-bottom-brand { font-size: 17px; font-weight: 700; letter-spacing: .2em; display: inline-flex; }
+  .footer-bottom-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+  .footer-bottom-links a { font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+  .footer-bottom-links a:hover { color: var(--brand); }
+  .footer-tagline { color: var(--brand) !important; font-size: 13px; }
+
+  /* ══════════════════════════════
+     RESPONSIVE ≤ 900px
+  ══════════════════════════════ */
+  @media (max-width: 900px) {
+    :root { --section-gap: 56px; --gap: 16px; }
+    .nav-links     { display: none; }
+    .nav-hamburger { display: flex; }
+    .hero { padding: 64px 0 72px; }
+    .hero h1 { font-size: 30px; }
+    .quick-links { grid-template-columns: repeat(2, 1fr); border-radius: 8px; }
+    .quick-link-item { padding: 20px 12px; }
+    .quick-link-item img { height: 100px; }
+    .our-services-grid { grid-template-columns: 1fr; }
+    .ceo-section { flex-direction: column; padding: 32px 28px; gap: 24px; }
+    .ceo-image { width: 100%; }
+    .ceo-image img { height: 210px; }
+    .ceo-quote blockquote { font-size: 18px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .grow-section { flex-direction: column; gap: 24px; }
+    .grow-image { width: 100%; }
+    .grow-image img { height: 200px; }
+    .grow-text h2 { font-size: 22px; }
+    .outreach-grid { grid-template-columns: 1fr; }
+    .outreach-card img { height: 160px; }
+    .split-banner { grid-template-columns: 1fr; }
+    .banner-box { padding: 28px 22px; }
+    .services-page h1 { font-size: 28px; }
+    .services-list { grid-template-columns: 1fr; }
+    .portfolio-page h1 { font-size: 28px; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .contact-page h1 { font-size: 28px; }
+    .contact-info-cards { grid-template-columns: 1fr; }
+    .contact-form-wrap { padding: 26px 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .team-page h1 { font-size: 28px; }
+    .team-hero { flex-direction: column; padding: 30px 24px; gap: 24px; }
+    .team-hero-text h2 { font-size: 24px; }
+    .team-hero-img { width: 100%; }
+    .team-hero-img img { height: 200px; }
+    .team-story { grid-template-columns: 1fr; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .team-values { padding: 30px 22px; }
+    .team-values-grid { grid-template-columns: 1fr; }
+    .policy-page h1 { font-size: 28px; }
+    /* Service detail */
+    .service-detail-body { grid-template-columns: 1fr; }
+    .sd-sidebar { position: static; }
+    .service-detail-hero img { height: 220px; }
+    /* Footer — keep 3 cols, tighten spacing */
+    footer { padding: 36px 0 0; }
+    .footer-grid { gap: 20px; padding-bottom: 28px; }
+    .footer-col h4 { font-size: 10px; letter-spacing: .6px; margin-bottom: 12px; }
+    .footer-col li { margin-bottom: 9px; }
+    .footer-col a { font-size: 12px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .footer-bottom-brand { font-size: 15px; }
+    .footer-bottom-links { gap: 14px; }
+    .footer-bottom-links a, .footer-tagline { font-size: 11px; }
+  }
+
+  @media (max-width: 480px) {
+    :root { --section-gap: 44px; }
+    .hero h1 { font-size: 26px; }
+    .quick-links { grid-template-columns: repeat(2, 1fr); }
+    .contact-info-cards { grid-template-columns: 1fr; }
+    .why-card { flex-direction: column; }
+    .why-card img.why-thumb { width: 100%; height: 130px; }
+    .section-header h2 { font-size: 22px; }
+    /* Footer stays 3 cols, ultra-compact */
+    .footer-grid { grid-template-columns: 1fr 1fr 1fr; gap: 12px; padding-bottom: 20px; }
+    .footer-col h4 { font-size: 9px; letter-spacing: .4px; margin-bottom: 10px; }
+    .footer-col li { margin-bottom: 7px; }
+    .footer-col a { font-size: 11px; }
+    .footer-bottom { gap: 6px; }
+    .footer-bottom-links { gap: 10px; }
+    .footer-bottom-links a, .footer-tagline { font-size: 10px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="mobile-nav-overlay" id="mobileOverlay" onclick="closeMobileNav()"></div>
+<div class="mobile-nav-drawer" id="mobileDrawer">
+  <ul>
+    <li><a onclick="showPage('home');closeMobileNav()">Home</a></li>
+    <li><a onclick="showPage('about');closeMobileNav()">About</a></li>
+    <li><a onclick="showPage('services');closeMobileNav()">Services</a></li>
+    <li><a onclick="showPage('portfolio');closeMobileNav()">Portfolio</a></li>
+    <li><a onclick="showPage('team');closeMobileNav()">Team</a></li>
+    <li><a onclick="showPage('contact');closeMobileNav()">Contact</a></li>
+  </ul>
+  <button class="mobile-nav-cta" onclick="showPage('contact');closeMobileNav()">Get a Quote</button>
+</div>
+
+<nav>
+  <div class="container">
+    <a class="nav-logo" onclick="showPage('home')">
+      <span class="logo-san">SAN</span><span class="logo-crft">CRFT</span>
+    </a>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')"      id="nav-home">Home</a></li>
+      <li><a onclick="showPage('about')"     id="nav-about">About</a></li>
+      <li><a onclick="showPage('services')"  id="nav-services">Services</a></li>
+      <li><a onclick="showPage('portfolio')" id="nav-portfolio">Portfolio</a></li>
+      <li><a onclick="showPage('team')"      id="nav-team">Team</a></li>
+      <li><a onclick="showPage('contact')"   id="nav-contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburgerBtn" onclick="toggleMobileNav()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div id="home-page" class="page-section active">
+  <div class="hero">
+    <div class="container">
+      <h1>Our mission is to help <span class="hero-accent">businesses</span> build a powerful <span class="hero-accent">digital</span> presence and turn ideas into impactful <span class="hero-accent">brands</span></h1>
+    </div>
+  </div>
+
+  <div class="quick-links-wrap">
+    <div class="container">
+      <div class="quick-links">
+        <div class="quick-link-item" onclick="showPage('services')">
+          <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=543&h=210&auto=format&fit=crop&q=80" alt="Services">
+          <span>Services</span>
+        </div>
+        <div class="quick-link-item" onclick="showPage('portfolio')">
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=543&h=210&auto=format&fit=crop&q=80" alt="Portfolio">
+          <span>Portfolio</span>
+        </div>
+        <div class="quick-link-item" onclick="showPage('team')">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=543&h=210&auto=format&fit=crop&q=80" alt="Our Team">
+          <span>Our Team</span>
+        </div>
+        <div class="quick-link-item" onclick="showPage('contact')">
+          <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?w=543&h=210&auto=format&fit=crop&q=80" alt="Contact Us">
+          <span>Contact Us</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Services</h2>
+        <p>Everything your business needs to build a professional, impactful digital presence.</p>
+      </div>
+      <div class="our-services-grid">
+        <div class="our-service-card" onclick="showServiceDetail('web')">
+          <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=300&auto=format&fit=crop&q=80" alt="Website Design">
+          <div class="our-service-card-body">
+            <h3>Website Design &amp; Development</h3>
+            <p>Modern websites designed to attract visitors, generate leads, and grow your business.</p>
+          </div>
+        </div>
+        <div class="our-service-card" onclick="showServiceDetail('logo')">
+          <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&h=300&auto=format&fit=crop&q=80" alt="Logo Design">
+          <div class="our-service-card-body">
+            <h3>Logo Design &amp; Branding</h3>
+            <p>Professional brand identities that help customers recognize and trust your business.</p>
+          </div>
+        </div>
+        <div class="our-service-card" onclick="showServiceDetail('instagram')">
+          <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&h=300&auto=format&fit=crop&q=80" alt="Instagram Setup">
+          <div class="our-service-card-body">
+            <h3>Instagram Business Setup</h3>
+            <p>Create a strong social media presence with optimized profiles and branding.</p>
+          </div>
+        </div>
+        <div class="our-service-card" onclick="showServiceDetail('linkedin')">
+          <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=600&h=300&auto=format&fit=crop&q=80" alt="LinkedIn Setup">
+          <div class="our-service-card-body">
+            <h3>LinkedIn Business Setup</h3>
+            <p>Build professional credibility and expand your network.</p>
+          </div>
+        </div>
+        <div class="our-service-card" onclick="showServiceDetail('google')">
+          <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=600&h=300&auto=format&fit=crop&q=80" alt="Google Business Profile">
+          <div class="our-service-card-body">
+            <h3>Google Business Profile</h3>
+            <p>Increase visibility on Google Search and Maps to reach local customers.</p>
+          </div>
+        </div>
+        <div class="our-service-card" onclick="showServiceDetail('strategy')">
+          <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=600&h=300&auto=format&fit=crop&q=80" alt="Digital Strategy">
+          <div class="our-service-card-body">
+            <h3>Digital Strategy Consulting</h3>
+            <p>Expert guidance on building your complete online presence and growth planning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-wrap tight">
+    <div class="container">
+      <div class="ceo-section">
+        <div class="ceo-image">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=680&h=560&auto=format&fit=crop&q=80" alt="Team SANCRFT">
+        </div>
+        <div class="ceo-quote">
+          <blockquote>Great brands are not built by chance. They are crafted with purpose.</blockquote>
+          <p class="ceo-name">Team <span class="logo-san">SAN</span><span class="logo-crft">CRFT</span> — Designers, Developers &amp; Digital Strategists</p>
+          <button class="ceo-link" onclick="showPage('team')">Meet Our Team</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why-section-wrapper">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose <span class="logo-san">SAN</span><span class="logo-crft">CRFT</span></h2>
+        <p>From the beginning, our passion for helping every business thrive online has guided our work.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <img class="why-thumb" src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=120&h=90&auto=format&fit=crop&q=80" alt="Creative Excellence">
+          <div class="why-card-text"><h3>Creative Excellence</h3><p>Every project is uniquely designed to reflect your brand.</p></div>
+        </div>
+        <div class="why-card">
+          <img class="why-thumb" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=120&h=90&auto=format&fit=crop&q=80" alt="Customer-Focused">
+          <div class="why-card-text"><h3>Customer-Focused Approach</h3><p>We prioritize your goals and business growth in everything we do.</p></div>
+        </div>
+        <div class="why-card">
+          <img class="why-thumb" src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=120&h=90&auto=format&fit=crop&q=80" alt="Affordable Solutions">
+          <div class="why-card-text"><h3>Affordable Solutions</h3><p>Professional services designed for businesses of all sizes.</p></div>
+        </div>
+        <div class="why-card">
+          <img class="why-thumb" src="https://images.unsplash.com/photo-1553484771-371a605b060b?w=120&h=90&auto=format&fit=crop&q=80" alt="Long-Term Partnership">
+          <div class="why-card-text"><h3>Long-Term Partnership</h3><p>Support and guidance beyond project completion.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-wrap">
+    <div class="container">
+      <div class="grow-section">
+        <div class="grow-image">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=720&h=520&auto=format&fit=crop&q=80" alt="Grow with SANCRFT">
+        </div>
+        <div class="grow-text">
+          <h2><span class="slogan-accent">Crafting Digital Success</span> — Grow with <span class="logo-san">SAN</span><span class="logo-crft">CRFT</span></h2>
+          <p>Find the right digital solutions to build your brand, grow your business, and reach more customers online.</p>
+          <button class="btn-primary" onclick="showPage('contact')">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-wrap tight">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Work &amp; Portfolio</h2>
+        <p>Explore projects that showcase our commitment to quality, creativity, and results.</p>
+      </div>
+      <div class="outreach-grid">
+        <div class="outreach-card" onclick="showPage('portfolio')">
+          <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=543&h=300&auto=format&fit=crop&q=80" alt="Website Projects">
+          <div class="outreach-card-body"><h3>Website Design Projects</h3><p>Modern online experiences built to attract visitors, generate leads, and grow your business.</p></div>
+        </div>
+        <div class="outreach-card" onclick="showPage('portfolio')">
+          <img src="https://images.unsplash.com/photo-1634084462412-b54873c0a56d?w=543&h=300&auto=format&fit=crop&q=80" alt="Branding Projects">
+          <div class="outreach-card-body"><h3>Brand Design Projects</h3><p>From website design and branding to social media optimization and digital marketing support.</p></div>
+        </div>
+        <div class="outreach-card" onclick="showPage('portfolio')">
+          <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=543&h=300&auto=format&fit=crop&q=80" alt="Digital Profiles">
+          <div class="outreach-card-body"><h3>Digital Profile Optimization</h3><p>We help businesses stand out in competitive markets with optimized digital profiles.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-wrap tight">
+    <div class="container">
+      <div class="split-banner">
+        <div class="banner-box">
+          <h2>About <span class="logo-san">SAN</span><span class="logo-crft">CRFT</span></h2>
+          <p><span class="logo-san">SAN</span><span class="logo-crft">CRFT</span> is a digital branding and web solutions company dedicated to helping businesses succeed online. We combine creativity, technology, and strategy to build memorable brands and impactful digital experiences.</p>
+          <button class="btn-outline" onclick="showPage('about')">Learn More</button>
+        </div>
+        <div class="banner-box">
+          <h2>Ready to Build Your Digital Presence?</h2>
+          <p>Partner with <span class="logo-san">SAN</span><span class="logo-crft">CRFT</span> and take your business to the next level with professional websites, branding, and digital solutions.</p>
+          <button class="btn-outline" onclick="showPage('contact')">Start Your Project</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div id="about-page" class="page-section">
+  <div class="team-page">
+    <h1>About <span class="logo-san">SAN</span><span class="logo-crft">CRFT</span></h1>
+    <p class="sub">We are a dedicated digital branding and web solutions studio helping businesses across India and beyond build powerful online identities.</p>
+    <div class="team-hero">
+      <div class="team-hero-text">
+        <h2><span style="color:#a8d4ef;">Crafting Digital Success,</span> One Brand at a Time</h2>
+        <p><span style="color:#a8d4ef;font-weight:600;">SAN</span><span style="color:#c9d4e8;font-weight:600;">CRFT</span> was born from a simple belief — every business, no matter how big or small, deserves a professional digital presence. We bring together creativity, technology, and strategy to build brands that inspire trust and drive real growth.</p>
+        <span class="team-hero-badge">🌐 Serving clients across India &amp; beyond</span>
+      </div>
+      <div class="team-hero-img">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=680&h=480&auto=format&fit=crop&q=80" alt="SANCRFT Studio">
+      </div>
+    </div>
+    <div class="team-story">
+      <div class="team-story-text">
+        <h2>Our Story</h2>
+        <p><span class="logo-san">SAN</span><span class="logo-crft">CRFT</span> started with a straightforward goal: bridge the gap between small businesses and the professional digital tools that help them grow. Too many great businesses were being held back simply because they lacked the right online presence.</p>
+        <p>Today we work with startups, local businesses, and established brands to build websites, craft identities, and set up the digital infrastructure that turns browsers into buyers and followers into loyal customers.</p>
+        <p>Every project we take on is treated as our own — with the same care, attention to detail, and commitment to results that we would want for our own brand.</p>
+      </div>
+      <div class="team-story-img">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=720&h=560&auto=format&fit=crop&q=80" alt="SANCRFT at work">
+      </div>
+    </div>
+    <div class="team-expertise">
+      <h2>What We Do Best</h2>
+      <div class="expertise-grid">
+        <div class="expertise-card"><div class="expertise-icon">🖥️</div><h3>Web Design &amp; Development</h3><p>Fast, mobile-friendly, and visually compelling websites that convert visitors into customers.</p></div>
+        <div class="expertise-card"><div class="expertise-icon">🎨</div><h3>Brand Identity &amp; Logos</h3><p>Logos, color palettes, typography, and brand guidelines crafted to make your business instantly recognizable.</p></div>
+        <div class="expertise-card"><div class="expertise-icon">📱</div><h3>Social Media Setup</h3><p>Instagram and LinkedIn business profiles set up and optimized so you can build an audience from day one.</p></div>
+        <div class="expertise-card"><div class="expertise-icon">📍</div><h3>Google Business Profile</h3><p>Local visibility on Google Search and Maps — helping customers find you, trust you, and walk through your door.</p></div>
+        <div class="expertise-card"><div class="expertise-icon">📊</div><h3>Digital Strategy</h3><p>Expert guidance on platform selection, content planning, and growth roadmaps tailored to your goals.</p></div>
+        <div class="expertise-card"><div class="expertise-icon">🤝</div><h3>Ongoing Support</h3><p>We don't disappear after delivery. We stay available for updates, advice, and continued growth partnerships.</p></div>
+      </div>
+    </div>
+    <div class="team-values">
+      <h2>What drives us</h2>
+      <div class="team-values-grid">
+        <div class="team-value-item"><div class="team-value-dot"></div><p><strong>Craftsmanship</strong> — We take pride in every pixel, every line of code, every brand element we create.</p></div>
+        <div class="team-value-item"><div class="team-value-dot"></div><p><strong>Partnership</strong> — We treat every client's business as if it were our own.</p></div>
+        <div class="team-value-item"><div class="team-value-dot"></div><p><strong>Accessibility</strong> — Professional-grade digital services shouldn't be exclusive to large businesses.</p></div>
+        <div class="team-value-item"><div class="team-value-dot"></div><p><strong>Impact</strong> — We measure success by the growth our clients achieve, not just deliverables.</p></div>
+      </div>
+    </div>
+    <div class="team-cta">
+      <h2>Ready to Build Something Great?</h2>
+      <p>Tell us about your business and let's craft a digital presence that works for you.</p>
+      <button class="btn-primary" onclick="showPage('contact')">Start Your Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<div id="services-page" class="page-section">
+  <div class="services-page">
+    <h1>Our Services</h1>
+    <p class="sub">Everything your business needs to build a professional, impactful digital presence. Click any service to learn more.</p>
+    <div class="services-list">
+      <div class="service-card" onclick="showServiceDetail('web')">
+        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=300&auto=format&fit=crop&q=80" alt="Website Design">
+        <div class="service-card-body"><h3>Website Design &amp; Development</h3><p>Modern, responsive websites designed to convert visitors into customers. We build fast, mobile-friendly sites that reflect your brand identity.</p><span class="service-tag">Most Popular</span></div>
+      </div>
+      <div class="service-card" onclick="showServiceDetail('logo')">
+        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&h=300&auto=format&fit=crop&q=80" alt="Logo Design">
+        <div class="service-card-body"><h3>Logo Design &amp; Branding</h3><p>Professional brand identities including logos, color palettes, typography, and brand guidelines that make your business instantly recognizable.</p><span class="service-tag">Branding</span></div>
+      </div>
+      <div class="service-card" onclick="showServiceDetail('instagram')">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&h=300&auto=format&fit=crop&q=80" alt="Instagram Setup">
+        <div class="service-card-body"><h3>Instagram Business Setup</h3><p>Complete Instagram business profile setup with optimized bio, highlights, branded templates, and strategy to grow your audience.</p><span class="service-tag">Social Media</span></div>
+      </div>
+      <div class="service-card" onclick="showServiceDetail('linkedin')">
+        <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=600&h=300&auto=format&fit=crop&q=80" alt="LinkedIn Setup">
+        <div class="service-card-body"><h3>LinkedIn Business Setup</h3><p>Build professional credibility with an optimized LinkedIn company page, banner design, and content strategy to attract clients and partners.</p><span class="service-tag">Social Media</span></div>
+      </div>
+      <div class="service-card" onclick="showServiceDetail('google')">
+        <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=600&h=300&auto=format&fit=crop&q=80" alt="Google Business">
+        <div class="service-card-body"><h3>Google Business Profile</h3><p>Increase your visibility on Google Search and Maps. We set up and optimize your profile to attract more local customers and drive foot traffic.</p><span class="service-tag">Local SEO</span></div>
+      </div>
+      <div class="service-card" onclick="showServiceDetail('strategy')">
+        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&h=300&auto=format&fit=crop&q=80" alt="Digital Strategy">
+        <div class="service-card-body"><h3>Digital Strategy Consulting</h3><p>Get expert guidance on building your complete online presence — from platform selection to content strategy and growth planning.</p><span class="service-tag">Strategy</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <button class="btn-primary" onclick="showPage('contact')">Get a Free Quote</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICE DETAIL: WEB ═══ -->
+<div id="service-web-page" class="page-section">
+  <div class="service-detail-page">
+    <button class="service-detail-back" onclick="showPage('services')">← Back to Services</button>
+    <div class="service-detail-hero">
+      <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1200&h=500&auto=format&fit=crop&q=80" alt="Website Design">
+      <div class="service-detail-hero-overlay">
+        <div class="sd-tag">Most Popular</div>
+        <h1>Website Design &amp; Development</h1>
+      </div>
+    </div>
+    <div class="service-detail-body">
+      <div class="sd-main">
+        <p>Your website is your digital storefront — and first impressions matter. At SANCRFT, we design and build fast, mobile-friendly, and visually compelling websites that do more than look good. They convert visitors into customers.</p>
+        <p>Every site we create is custom-built around your brand, your audience, and your goals. Whether you're a local business, a startup, or an established brand, we deliver a web presence you'll be proud to share.</p>
+        <h2>What's Included</h2>
+        <ul class="sd-includes">
+          <li>Custom design tailored to your brand identity</li>
+          <li>Fully responsive layout — mobile, tablet &amp; desktop</li>
+          <li>Up to 5 pages (Home, About, Services, Portfolio, Contact)</li>
+          <li>Contact form and Google Maps integration</li>
+          <li>Basic on-page SEO setup (meta titles, descriptions, image alt tags)</li>
+          <li>Fast loading speed optimization</li>
+          <li>Social media links integration</li>
+          <li>1 round of revisions included</li>
+          <li>Post-launch support for 30 days</li>
+        </ul>
+        <h2>Why It Matters</h2>
+        <p>Over 70% of consumers research a business online before visiting or buying. Without a professional website, you're losing customers to competitors who have one. Our websites are built to build trust, generate leads, and grow with your business.</p>
+      </div>
+      <div class="sd-sidebar">
+        <div class="sd-cta-box">
+          <h3>Interested in this service?</h3>
+          <p>Tell us about your business and we'll put together a custom quote — usually within 24 hours.</p>
+          <a class="btn-primary" onclick="showPage('contact')">Get a Free Quote</a>
+        </div>
+        <div class="sd-other-services">
+          <h4>Other Services</h4>
+          <a class="sd-other-link" onclick="showServiceDetail('logo')">Logo Design &amp; Branding</a>
+          <a class="sd-other-link" onclick="showServiceDetail('instagram')">Instagram Business Setup</a>
+          <a class="sd-other-link" onclick="showServiceDetail('linkedin')">LinkedIn Business Setup</a>
+          <a class="sd-other-link" onclick="showServiceDetail('google')">Google Business Profile</a>
+          <a class="sd-other-link" onclick="showServiceDetail('strategy')">Digital Strategy Consulting</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICE DETAIL: LOGO ═══ -->
+<div id="service-logo-page" class="page-section">
+  <div class="service-detail-page">
+    <button class="service-detail-back" onclick="showPage('services')">← Back to Services</button>
+    <div class="service-detail-hero">
+      <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1200&h=500&auto=format&fit=crop&q=80" alt="Logo Design">
+      <div class="service-detail-hero-overlay">
+        <div class="sd-tag">Branding</div>
+        <h1>Logo Design &amp; Branding</h1>
+      </div>
+    </div>
+    <div class="service-detail-body">
+      <div class="sd-main">
+        <p>Your logo is the face of your business — the symbol people will associate with everything you do. At SANCRFT, we craft logos that are distinctive, memorable, and built to work across every platform and format.</p>
+        <p>Beyond the logo, we develop a complete brand identity system so every touchpoint — from your website to your business card to your social media — feels cohesive, professional, and unmistakably you.</p>
+        <h2>What's Included</h2>
+        <ul class="sd-includes">
+          <li>3 initial logo concepts to choose from</li>
+          <li>2 rounds of revisions on the chosen concept</li>
+          <li>Final logo files in all formats (PNG, JPG, SVG, PDF)</li>
+          <li>Light &amp; dark versions of your logo</li>
+          <li>Brand color palette with hex, RGB, and CMYK codes</li>
+          <li>Typography selection (primary &amp; secondary typefaces)</li>
+          <li>Basic brand guidelines document</li>
+          <li>Business card design (optional add-on)</li>
+        </ul>
+        <h2>Why It Matters</h2>
+        <p>Consistent branding increases revenue by up to 23%. A strong brand identity builds trust at first glance, sets you apart from competitors, and gives your business a foundation to grow from. It's not just a logo — it's how the world sees your business.</p>
+      </div>
+      <div class="sd-sidebar">
+        <div class="sd-cta-box">
+          <h3>Interested in this service?</h3>
+          <p>Tell us about your business and we'll put together a custom quote — usually within 24 hours.</p>
+          <a class="btn-primary" onclick="showPage('contact')">Get a Free Quote</a>
+        </div>
+        <div class="sd-other-services">
+          <h4>Other Services</h4>
+          <a class="sd-other-link" onclick="showServiceDetail('web')">Website Design &amp; Development</a>
+          <a class="sd-other-link" onclick="showServiceDetail('instagram')">Instagram Business Setup</a>
+          <a class="sd-other-link" onclick="showServiceDetail('linkedin')">LinkedIn Business Setup</a>
+          <a class="sd-other-link" onclick="showServiceDetail('google')">Google Business Profile</a>
+          <a class="sd-other-link" onclick="showServiceDetail('strategy')">Digital Strategy Consulting</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICE DETAIL: INSTAGRAM ═══ -->
+<div id="service-instagram-page" class="page-section">
+  <div class="service-detail-page">
+    <button class="service-detail-back" onclick="showPage('services')">← Back to Services</button>
+    <div class="service-detail-hero">
+      <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200&h=500&auto=format&fit=crop&q=80" alt="Instagram Setup">
+      <div class="service-detail-hero-overlay">
+        <div class="sd-tag">Social Media</div>
+        <h1>Instagram Business Setup</h1>
+      </div>
+    </div>
+    <div class="service-detail-body">
+      <div class="sd-main">
+        <p>Instagram is one of the most powerful platforms for building a brand and reaching customers. We set up your Instagram Business account the right way — fully optimized, branded, and ready to grow from day one.</p>
+        <p>From profile optimization to branded highlight covers and a content strategy starter, we give you everything you need to make a strong first impression and start building an audience immediately.</p>
+        <h2>What's Included</h2>
+        <ul class="sd-includes">
+          <li>Instagram Business account setup &amp; verification</li>
+          <li>Optimized bio with keywords and call-to-action</li>
+          <li>Profile photo and cover setup using your brand assets</li>
+          <li>5 branded Story Highlight cover icons</li>
+          <li>3 branded post templates (Canva or similar)</li>
+          <li>Content strategy starter (post ideas, hashtag sets, posting schedule)</li>
+          <li>Link-in-bio setup (Linktree or similar)</li>
+          <li>Connection to Facebook Business Manager (optional)</li>
+        </ul>
+        <h2>Why It Matters</h2>
+        <p>Over 200 million Instagram users visit at least one business profile daily. A professionally set-up profile builds immediate credibility and makes it easy for potential customers to find you, trust you, and take action.</p>
+      </div>
+      <div class="sd-sidebar">
+        <div class="sd-cta-box">
+          <h3>Interested in this service?</h3>
+          <p>Tell us about your business and we'll put together a custom quote — usually within 24 hours.</p>
+          <a class="btn-primary" onclick="showPage('contact')">Get a Free Quote</a>
+        </div>
+        <div class="sd-other-services">
+          <h4>Other Services</h4>
+          <a class="sd-other-link" onclick="showServiceDetail('web')">Website Design &amp; Development</a>
+          <a class="sd-other-link" onclick="showServiceDetail('logo')">Logo Design &amp; Branding</a>
+          <a class="sd-other-link" onclick="showServiceDetail('linkedin')">LinkedIn Business Setup</a>
+          <a class="sd-other-link" onclick="showServiceDetail('google')">Google Business Profile</a>
+          <a class="sd-other-link" onclick="showServiceDetail('strategy')">Digital Strategy Consulting</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICE DETAIL: LINKEDIN ═══ -->
+<div id="service-linkedin-page" class="page-section">
+  <div class="service-detail-page">
+    <button class="service-detail-back" onclick="showPage('services')">← Back to Services</button>
+    <div class="service-detail-hero">
+      <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=1200&h=500&auto=format&fit=crop&q=80" alt="LinkedIn Setup">
+      <div class="service-detail-hero-overlay">
+        <div class="sd-tag">Social Media</div>
+        <h1>LinkedIn Business Setup</h1>
+      </div>
+    </div>
+    <div class="service-detail-body">
+      <div class="sd-main">
+        <p>LinkedIn is the world's leading professional network — and an essential platform for B2B businesses, consultants, and service providers looking to build credibility and attract clients. We set up a LinkedIn Company Page that makes your business look polished, trustworthy, and easy to find.</p>
+        <p>Whether you're launching a new business or giving your existing profile a professional overhaul, we handle every detail from page setup to custom banner design and content strategy.</p>
+        <h2>What's Included</h2>
+        <ul class="sd-includes">
+          <li>LinkedIn Company Page setup &amp; configuration</li>
+          <li>Optimized company description with relevant keywords</li>
+          <li>Custom banner design branded to your identity</li>
+          <li>Logo and profile image upload</li>
+          <li>Services section setup with your offerings</li>
+          <li>3 starter post templates for LinkedIn</li>
+          <li>Content strategy guide (post types, frequency, hashtags)</li>
+          <li>Personal profile optimization tips for founders/team</li>
+        </ul>
+        <h2>Why It Matters</h2>
+        <p>LinkedIn generates 80% of B2B social media leads. A complete, optimized Company Page builds authority in your industry, helps decision-makers find and trust you, and opens doors to partnerships, clients, and talent.</p>
+      </div>
+      <div class="sd-sidebar">
+        <div class="sd-cta-box">
+          <h3>Interested in this service?</h3>
+          <p>Tell us about your business and we'll put together a custom quote — usually within 24 hours.</p>
+          <a class="btn-primary" onclick="showPage('contact')">Get a Free Quote</a>
+        </div>
+        <div class="sd-other-services">
+          <h4>Other Services</h4>
+          <a class="sd-other-link" onclick="showServiceDetail('web')">Website Design &amp; Development</a>
+          <a class="sd-other-link" onclick="showServiceDetail('logo')">Logo Design &amp; Branding</a>
+          <a class="sd-other-link" onclick="showServiceDetail('instagram')">Instagram Business Setup</a>
+          <a class="sd-other-link" onclick="showServiceDetail('google')">Google Business Profile</a>
+          <a class="sd-other-link" onclick="showServiceDetail('strategy')">Digital Strategy Consulting</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICE DETAIL: GOOGLE ═══ -->
+<div id="service-google-page" class="page-section">
+  <div class="service-detail-page">
+    <button class="service-detail-back" onclick="showPage('services')">← Back to Services</button>
+    <div class="service-detail-hero">
+      <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=1200&h=500&auto=format&fit=crop&q=80" alt="Google Business Profile">
+      <div class="service-detail-hero-overlay">
+        <div class="sd-tag">Local SEO</div>
+        <h1>Google Business Profile</h1>
+      </div>
+    </div>
+    <div class="service-detail-body">
+      <div class="sd-main">
+        <p>When someone searches for your type of business in your city, will they find you? With a fully optimized Google Business Profile, the answer is yes. We set up and optimize your profile so you appear prominently on Google Search and Google Maps — right when customers are looking for you.</p>
+        <p>This is one of the highest-return digital investments a local business can make, and we make sure it's done properly from the start.</p>
+        <h2>What's Included</h2>
+        <ul class="sd-includes">
+          <li>Google Business Profile creation or claiming &amp; verification</li>
+          <li>Business category optimization for maximum visibility</li>
+          <li>Complete business information setup (hours, location, phone, website)</li>
+          <li>Photo upload (exterior, interior, team, products/services)</li>
+          <li>Service list setup with descriptions</li>
+          <li>Google Posts setup (announcements, offers)</li>
+          <li>Q&amp;A section pre-populated with common questions</li>
+          <li>Review request strategy guide</li>
+        </ul>
+        <h2>Why It Matters</h2>
+        <p>46% of all Google searches are for local businesses. Businesses with complete, optimized profiles receive up to 7× more clicks than those with incomplete ones. One of our clients saw 200+ new monthly customer calls within 60 days of optimization.</p>
+      </div>
+      <div class="sd-sidebar">
+        <div class="sd-cta-box">
+          <h3>Interested in this service?</h3>
+          <p>Tell us about your business and we'll put together a custom quote — usually within 24 hours.</p>
+          <a class="btn-primary" onclick="showPage('contact')">Get a Free Quote</a>
+        </div>
+        <div class="sd-other-services">
+          <h4>Other Services</h4>
+          <a class="sd-other-link" onclick="showServiceDetail('web')">Website Design &amp; Development</a>
+          <a class="sd-other-link" onclick="showServiceDetail('logo')">Logo Design &amp; Branding</a>
+          <a class="sd-other-link" onclick="showServiceDetail('instagram')">Instagram Business Setup</a>
+          <a class="sd-other-link" onclick="showServiceDetail('linkedin')">LinkedIn Business Setup</a>
+          <a class="sd-other-link" onclick="showServiceDetail('strategy')">Digital Strategy Consulting</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICE DETAIL: STRATEGY ═══ -->
+<div id="service-strategy-page" class="page-section">
+  <div class="service-detail-page">
+    <button class="service-detail-back" onclick="showPage('services')">← Back to Services</button>
+    <div class="service-detail-hero">
+      <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1200&h=500&auto=format&fit=crop&q=80" alt="Digital Strategy">
+      <div class="service-detail-hero-overlay">
+        <div class="sd-tag">Strategy</div>
+        <h1>Digital Strategy Consulting</h1>
+      </div>
+    </div>
+    <div class="service-detail-body">
+      <div class="sd-main">
+        <p>Not sure which platforms to prioritize? Overwhelmed by where to start? Our Digital Strategy Consulting service gives you a clear, actionable roadmap for building your online presence — tailored specifically to your business, your audience, and your goals.</p>
+        <p>We audit your current digital footprint, identify gaps and opportunities, and deliver a step-by-step growth plan you can execute immediately — with or without our continued help.</p>
+        <h2>What's Included</h2>
+        <ul class="sd-includes">
+          <li>60-minute strategy session (video call or in-person)</li>
+          <li>Audit of your current digital presence (website, social, search)</li>
+          <li>Competitor analysis (top 3 competitors in your market)</li>
+          <li>Platform recommendation — where your audience actually is</li>
+          <li>Content strategy outline (topics, formats, frequency)</li>
+          <li>12-week digital growth roadmap</li>
+          <li>Tool &amp; resource recommendations</li>
+          <li>1 follow-up call (30 minutes) after 4 weeks</li>
+        </ul>
+        <h2>Why It Matters</h2>
+        <p>Without a strategy, digital marketing is just guessing. Most businesses waste time and money on platforms and tactics that don't fit their audience. A clear strategy saves money, saves time, and gets you to results faster. We've helped businesses go from zero online presence to consistent lead generation in under 90 days.</p>
+      </div>
+      <div class="sd-sidebar">
+        <div class="sd-cta-box">
+          <h3>Interested in this service?</h3>
+          <p>Tell us about your business and we'll put together a custom quote — usually within 24 hours.</p>
+          <a class="btn-primary" onclick="showPage('contact')">Get a Free Quote</a>
+        </div>
+        <div class="sd-other-services">
+          <h4>Other Services</h4>
+          <a class="sd-other-link" onclick="showServiceDetail('web')">Website Design &amp; Development</a>
+          <a class="sd-other-link" onclick="showServiceDetail('logo')">Logo Design &amp; Branding</a>
+          <a class="sd-other-link" onclick="showServiceDetail('instagram')">Instagram Business Setup</a>
+          <a class="sd-other-link" onclick="showServiceDetail('linkedin')">LinkedIn Business Setup</a>
+          <a class="sd-other-link" onclick="showServiceDetail('google')">Google Business Profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PORTFOLIO ═══ -->
+<div id="portfolio-page" class="page-section">
+  <div class="portfolio-page">
+    <h1>Our Portfolio</h1>
+    <p class="sub">A showcase of projects we've crafted with purpose, creativity, and measurable results.</p>
+    <div class="portfolio-grid">
+      <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&h=300&auto=format&fit=crop&q=80" alt="Website Project"><div class="portfolio-item-body"><h3>E-Commerce Website</h3><p>Full website redesign with mobile-first approach, resulting in 3× increase in conversions.</p></div></div>
+      <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1634084462412-b54873c0a56d?w=600&h=300&auto=format&fit=crop&q=80" alt="Brand Identity"><div class="portfolio-item-body"><h3>Brand Identity Package</h3><p>Logo, color palette, typography, and brand guidelines for a growing consultancy firm.</p></div></div>
+      <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=600&h=300&auto=format&fit=crop&q=80" alt="Digital Profile"><div class="portfolio-item-body"><h3>Google Business Optimization</h3><p>Profile setup and optimization that drove 200+ new monthly customer calls for a local business.</p></div></div>
+      <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=300&auto=format&fit=crop&q=80" alt="Social Media"><div class="portfolio-item-body"><h3>Social Media Branding</h3><p>Complete Instagram and LinkedIn setup with branded templates and content calendar.</p></div></div>
+      <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=300&auto=format&fit=crop&q=80" alt="Restaurant Website"><div class="portfolio-item-body"><h3>Restaurant Web Presence</h3><p>Website, Google Business, and Instagram setup for a local restaurant chain.</p></div></div>
+      <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&h=300&auto=format&fit=crop&q=80" alt="Startup Branding"><div class="portfolio-item-body"><h3>Startup Launch Package</h3><p>Full digital launch: logo, website, and social profiles for a tech startup.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TEAM ═══ -->
+<div id="team-page" class="page-section">
+  <div class="team-page">
+    <h1>Our Team</h1>
+    <p class="sub">Meet the designers, developers, and digital strategists behind every SANCRFT project.</p>
+    <div class="team-hero">
+      <div class="team-hero-text">
+        <h2><span style="color:#a8d4ef;">Built by people who</span> care about your brand</h2>
+        <p>At <span style="color:#a8d4ef;font-weight:600;">SAN</span><span style="color:#c9d4e8;font-weight:600;">CRFT</span>, every project is handled by specialists who bring together design expertise, technical skill, and strategic thinking to deliver work you're proud to put your name on.</p>
+        <span class="team-hero-badge">🌐 Serving clients across India &amp; beyond</span>
+      </div>
+      <div class="team-hero-img"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=680&h=480&auto=format&fit=crop&q=80" alt="SANCRFT Team"></div>
+    </div>
+    <div class="team-values">
+      <h2>What drives us</h2>
+      <div class="team-values-grid">
+        <div class="team-value-item"><div class="team-value-dot"></div><p><strong>Craftsmanship</strong> — We take pride in every pixel, every line of code, every brand element we create.</p></div>
+        <div class="team-value-item"><div class="team-value-dot"></div><p><strong>Partnership</strong> — We treat every client's business as if it were our own.</p></div>
+        <div class="team-value-item"><div class="team-value-dot"></div><p><strong>Accessibility</strong> — Professional-grade digital services shouldn't be exclusive to large businesses.</p></div>
+        <div class="team-value-item"><div class="team-value-dot"></div><p><strong>Impact</strong> — We measure success by the growth our clients achieve, not just deliverables.</p></div>
+      </div>
+    </div>
+    <div class="team-cta">
+      <h2>Want to work with us?</h2>
+      <p>We'd love to hear about your project. Reach out and let's build something great together.</p>
+      <button class="btn-primary" onclick="showPage('contact')">Get in Touch</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div id="contact-page" class="page-section">
+  <div class="contact-page">
+    <h1>Contact Us</h1>
+    <p class="sub">We'd love to help you build your digital presence. Reach out and let's get started.</p>
+    <div class="contact-info-cards">
+      <div class="contact-info-card"><div class="icon">📞</div><h3>Phone</h3><a href="tel:+919363019235">+91 93630 19235</a></div>
+      <div class="contact-info-card"><div class="icon">✉️</div><h3>Email</h3><a href="mailto:team@sancrft.com">team@sancrft.com</a></div>
+      <div class="contact-info-card"><div class="icon">📍</div><h3>Location</h3><p>Chennai, Tamil Nadu</p><p style="color:#5f6368;font-size:13px;margin-top:4px;">Serving clients across India &amp; beyond</p></div>
+    </div>
+    <div class="contact-form-wrap">
+      <h2>Send us a message</h2>
+      <div id="contact-form">
+        <div class="form-row">
+          <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" placeholder="Your first name"></div>
+          <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" placeholder="Your last name"></div>
+        </div>
+        <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="form-group">
+          <label for="service">Service Interested In</label>
+          <select id="service">
+            <option value="">Select a service…</option>
+            <option>Website Design &amp; Development</option>
+            <option>Logo Design &amp; Branding</option>
+            <option>Instagram Business Setup</option>
+            <option>LinkedIn Business Setup</option>
+            <option>Google Business Profile</option>
+            <option>Digital Strategy Consulting</option>
+            <option>Full Digital Package</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="message">Your Message</label><textarea id="message" placeholder="Tell us about your business and what you need…"></textarea></div>
+        <button class="form-submit" onclick="submitForm()">Send Message →</button>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="big">✅</div>
+        <p style="font-size:18px;font-weight:500;margin-bottom:8px;">Message sent successfully!</p>
+        <p style="color:#5f6368;">Thank you for reaching out. Our team will get back to you within 24 hours at <strong>team@sancrft.com</strong> or call you on <strong>+91 93630 19235</strong>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PRIVACY ═══ -->
+<div id="privacy-page" class="page-section">
+  <div class="policy-page">
+    <h1>Privacy Policy</h1>
+    <p class="policy-date">Last updated: June 2025</p>
+    <p>At <span class="logo-san">SAN</span><span class="logo-crft">CRFT</span>, we are committed to protecting your privacy.</p>
+    <h2>1. Information We Collect</h2>
+    <ul>
+      <li><strong>Personal Information:</strong> Name, email address, phone number, and business details you provide when contacting us or requesting a quote.</li>
+      <li><strong>Usage Data:</strong> Pages visited, time spent on pages, browser type, and device information collected automatically.</li>
+      <li><strong>Communication Records:</strong> Emails, messages, or inquiries you send to us.</li>
+    </ul>
+    <h2>2. How We Use Your Information</h2>
+    <ul>
+      <li>Respond to your inquiries and provide the services you've requested</li>
+      <li>Send project updates, quotes, and communications related to your work with us</li>
+      <li>Improve our website and services based on usage patterns</li>
+      <li>Comply with legal obligations</li>
+    </ul>
+    <p>We do <strong>not</strong> sell, trade, or rent your personal information to third parties.</p>
+    <h2>3. Data Security</h2>
+    <p>We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction.</p>
+    <h2>4. Cookies</h2>
+    <p>Our website may use cookies to enhance your browsing experience. You can disable cookies through your browser settings.</p>
+    <h2>5. Contact Us</h2>
+    <p>📧 <a href="mailto:team@sancrft.com" style="color:#6fa8d0;">team@sancrft.com</a><br>📞 <a href="tel:+919363019235" style="color:#6fa8d0;">+91 93630 19235</a><br>📍 Chennai, Tamil Nadu</p>
+    <div style="margin-top:40px;"><button class="btn-outline" onclick="showPage('home')">← Back to Home</button></div>
+  </div>
+</div>
+
+<!-- ═══ TERMS ═══ -->
+<div id="terms-page" class="page-section">
+  <div class="policy-page">
+    <h1>Terms of Service</h1>
+    <p class="policy-date">Last updated: June 2025</p>
+    <p>By accessing and using the <span class="logo-san">SAN</span><span class="logo-crft">CRFT</span> website or engaging our services, you agree to be bound by the following Terms of Service.</p>
+    <h2>1. Services</h2>
+    <p><span class="logo-san">SAN</span><span class="logo-crft">CRFT</span> provides digital branding and web solutions including website design and development, logo and brand identity design, social media profile setup, Google Business Profile optimization, and digital strategy consulting.</p>
+    <h2>2. Client Responsibilities</h2>
+    <ul>
+      <li>Provide accurate and complete information necessary for the delivery of services</li>
+      <li>Respond to queries and provide feedback in a timely manner</li>
+      <li>Ensure you have the legal right to use any content, images, or materials you provide</li>
+      <li>Make payments as agreed in your project proposal or invoice</li>
+    </ul>
+    <h2>3. Intellectual Property</h2>
+    <p>Upon full payment, the final deliverables become the intellectual property of the client. <span class="logo-san">SAN</span><span class="logo-crft">CRFT</span> retains the right to display work in our portfolio unless the client explicitly requests otherwise in writing.</p>
+    <h2>4. Payments</h2>
+    <p>Payment terms will be outlined in your individual project agreement. A deposit is required before commencing work. Final deliverables are released upon full payment.</p>
+    <h2>5. Governing Law</h2>
+    <p>These terms are governed by the laws of India. Any disputes shall be subject to the jurisdiction of courts in Chennai, Tamil Nadu.</p>
+    <h2>6. Contact</h2>
+    <p>📧 <a href="mailto:team@sancrft.com" style="color:#6fa8d0;">team@sancrft.com</a><br>📞 <a href="tel:+919363019235" style="color:#6fa8d0;">+91 93630 19235</a><br>📍 Chennai, Tamil Nadu</p>
+    <div style="margin-top:40px;"><button class="btn-outline" onclick="showPage('home')">← Back to Home</button></div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Col 1: Company -->
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About</a></li>
+          <li><a onclick="showPage('portfolio')">Portfolio</a></li>
+          <li><a onclick="showPage('team')">Team</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <!-- Col 2: Services -->
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a onclick="showServiceDetail('web')">Website Design</a></li>
+          <li><a onclick="showServiceDetail('logo')">Logo Design</a></li>
+          <li><a onclick="showServiceDetail('instagram')">Instagram Setup</a></li>
+          <li><a onclick="showServiceDetail('linkedin')">LinkedIn Setup</a></li>
+          <li><a onclick="showServiceDetail('google')">Google Business</a></li>
+        </ul>
+      </div>
+      <!-- Col 3: Contact -->
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:team@sancrft.com">team@sancrft.com</a></li>
+          <li><a href="tel:+919363019235">+91 93630 19235</a></li>
+          <li><a href="https://www.instagram.com/sancrfts?igsh=MWNocWJ2ZjBkNHZhNA%3D%3D" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/sancrft-966709410/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-bottom-brand"><span class="logo-san">SAN</span><span class="logo-crft">CRFT</span></span>
+      <ul class="footer-bottom-links">
+        <li><a onclick="showPage('privacy')">Privacy</a></li>
+        <li><a onclick="showPage('terms')">Terms</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+        <li><span class="footer-tagline">Crafting Digital Success.</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMobileNav() {
+    const btn = document.getElementById('hamburgerBtn');
+    const drawer = document.getElementById('mobileDrawer');
+    const overlay = document.getElementById('mobileOverlay');
+    btn.classList.toggle('open');
+    drawer.classList.toggle('open');
+    overlay.classList.toggle('open');
+    document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function closeMobileNav() {
+    document.getElementById('hamburgerBtn').classList.remove('open');
+    document.getElementById('mobileDrawer').classList.remove('open');
+    document.getElementById('mobileOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function showPage(page) {
+    document.querySelectorAll('.page-section').forEach(s => {
+      s.classList.remove('active');
+      s.style.display = 'none';
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+    const target = document.getElementById(page + '-page');
+    if (target) { target.style.display = 'block'; target.classList.add('active'); }
+
+    const navLink = document.getElementById('nav-' + page);
+    if (navLink) navLink.classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  }
+
+  function showServiceDetail(key) {
+    document.querySelectorAll('.page-section').forEach(s => {
+      s.classList.remove('active');
+      s.style.display = 'none';
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+    const target = document.getElementById('service-' + key + '-page');
+    if (target) { target.style.display = 'block'; target.classList.add('active'); }
+
+    const navLink = document.getElementById('nav-services');
+    if (navLink) navLink.classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!fname || !email) { alert('Please fill in at least your name and email address.'); return; }
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.page-section').forEach(s => {
+      if (!s.classList.contains('active')) s.style.display = 'none';
+    });
+    const homeLink = document.getElementById('nav-home');
+    if (homeLink) homeLink.classList.add('active');
+  });
+</script>
+</body>
+</html>
